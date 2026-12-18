@@ -1,7 +1,7 @@
 ---
 name: Nader Karimi Bavandpour
 role: AI Consultant, Engineer & Researcher
-lead: I lead AI engineering at Enervia. My co-authors and I won an award for research on how AI makes plans.
+lead: I’m fascinated by thinking machines. Let’s shape them to serve humanity.
 location: Sydney, Australia
 email: nader.karimi.b@gmail.com
 github: https://github.com/nader93k

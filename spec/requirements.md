@@ -18,7 +18,7 @@
 ## Home (`/`)
 
 - **Introduction** — Introduce the person and their work in a few sentences. Link to Work and Research.
-- **Illustration** — Echo the logo’s N and AI cutout in the impossible N. Blue beams climb the left stem and flow down the diagonal. On the right, streams fall straight down across light and dark faces. Omit arrows and moving glows. Respect reduced motion.
+- **Illustration** — Echo the logo’s N and AI cutout in the impossible N. Blue beams climb the left stem and flow down the diagonal without a highlight tracing the fold. On the right, streams fall straight down across light and dark faces. Omit arrows and moving glows. Respect reduced motion.
 
 ## Research (`/research/`)
 

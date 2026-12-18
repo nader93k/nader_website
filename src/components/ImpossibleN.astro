@@ -70,9 +70,11 @@ const phase = (i: number) => (i + 73) ** 3 % 239;
     </linearGradient>
   </defs>
   <g stroke-linejoin="round" stroke="var(--edge)">
-    <path fill="url(#n-shade)" d="M51 76L95 104V378L51 406Z M425 104L469 76V406H425Z" />
-    <path fill="url(#n-inside)" d="M95 104L330 434L282 406L139 213V406L95 378Z" />
-    <path fill="url(#n-bend)" d="M51 76L108 44L381 406L330 434L95 104Z" />
+    <!-- Overlap the faces under the fold so no seam shows between beams. -->
+    <path fill="url(#n-shade)" d="M51 76H95V378L51 406Z M425 104L469 76V406H425Z" />
+    <path fill="url(#n-inside)" d="M95 104L330 406V434L282 406L139 213V406L95 378Z" />
+    <path fill="url(#n-bend)" stroke="none" d="M51 76L108 44L381 406L330 434L95 104Z" />
+    <path d="M51 76L108 44L381 406L330 434" />
     <path fill="url(#n-lit)" d="M381 76L425 104V406L381 342Z" />
     <path fill="url(#n-ridge)" stroke="none" d="M381 76L425 104L469 76V406H425L381 342Z" />
 
@@ -86,7 +88,7 @@ const phase = (i: number) => (i + 73) ** 3 % 239;
     <path fill="url(#n-base)" d="M95 378L139 406L95 434L51 406Z" />
     <path fill="url(#n-cap)" d="M381 76L425 48L469 76L425 104Z" />
     <path stroke="#9dcaff" d="M56 406L95 431L134 406 M425 104V406 M330 434L381 406" />
-    <path stroke="#daf6ff" stroke-width="1.25" d="M51 76L95 104L330 434 M386 76L425 51L464 76 M381 76L425 104L469 76" />
+    <path stroke="#daf6ff" stroke-width="1.25" d="M386 76L425 51L464 76 M381 76L425 104L469 76" />
   </g>
 </svg>
 
