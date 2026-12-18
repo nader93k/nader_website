@@ -1,1 +1,4 @@
 /config.yaml
+/node_modules/
+/dist/
+/.astro/

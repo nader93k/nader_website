@@ -1,0 +1,20 @@
+---
+import Layout from '../components/Layout.astro';
+import Icon from '../components/Icon.astro';
+import Knot from '../components/Knot.astro';
+import { Content, frontmatter } from '../content/home.md';
+
+const base = import.meta.env.BASE_URL;
+---
+<Layout title="Home" description={frontmatter.name + ', ' + frontmatter.role + ' in ' + frontmatter.location + '.'}>
+  <div class="intro">
+    <div class="role">{frontmatter.role}</div>
+    <h1>{frontmatter.name}<span>.</span></h1>
+    <Content />
+    <div class="actions">
+      <a href={base + 'research/'}>Research <Icon name="arrow" /></a>
+      <a href={base + 'work/'}>Work <Icon name="arrow" /></a>
+    </div>
+  </div>
+  <Knot />
+</Layout>

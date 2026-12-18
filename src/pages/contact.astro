@@ -1,0 +1,12 @@
+---
+import Layout from '../components/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { contacts } from '../content/contacts';
+---
+<Layout title="Contact" description="Get in touch by email, GitHub or LinkedIn.">
+  <div class="contacts">
+    {contacts.map(({ label, text, href }) => (
+      <a href={href}><span>{label}</span>{text}<Icon name="external" /></a>
+    ))}
+  </div>
+</Layout>

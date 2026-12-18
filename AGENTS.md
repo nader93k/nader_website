@@ -4,14 +4,9 @@ Start with [README.md](README.md).
 
 ## Spec-Driven Development
 
-Read the [specifications](spec/) before changing code. Document project-specific decisions, constraints and trade-offs before implementing them. Omit details a competent agent can reliably infer from the context or standard practice.
+Read the [requirements](spec/requirements.md) before changing code. Document project-specific decisions, constraints and trade-offs before implementing them. Omit details a competent agent can reliably infer from the context or standard practice.
 
-The repository uses the following types of specifications.
-
-- [**Requirements**](spec/requirements.md) define what the system must deliver. Limit them to core requirements and behaviours. Keep them concise, avoid unnecessary changes, and ensure thorough human review.
-- [**Design**](spec/design.md) describes how the system will meet those requirements and explains the reasoning behind design decisions. Design specifications also require human review, but the review can be less extensive than for requirements.
-- [**Tests**](spec/tests.md) describe how to test each feature. You can include sample inputs and expected outputs to support test-driven development. Test specifications need only guide the agent in writing tests, so they can be less rigorous than traditional tests.
-- [**Edge cases**](spec/edge_cases.md) (optional) describe how the system should behave in unusual situations or at a boundary. Include them when the expected behaviour is unclear from the requirements.
+Keep only `requirements.md` in `spec/`. Limit it to core requirements and behaviours, avoid unnecessary changes and ensure thorough human review.
 
 ## Website workflow
 
