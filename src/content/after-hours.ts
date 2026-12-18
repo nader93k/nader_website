@@ -26,6 +26,8 @@ import switch2 from '../assets/after-hours/switch.png';
 import sydney from '../assets/after-hours/megadeth-sydney.jpeg';
 import bigL from '../assets/after-hours/bigl.jpg';
 import meshuggah from '../assets/after-hours/meshuggah.jpg';
+import satyricon from '../assets/after-hours/satyricon.jpg';
+import chopin from '../assets/after-hours/chopin.jpg';
 
 export const intro = "Outside research and technology, I'm passionate about cinema, video games and music. I particularly enjoy immersive worlds, challenging gameplay, philosophical science fiction and the energy of live music.";
 
@@ -44,7 +46,7 @@ export const films = [
   },
   {
     approved: true, title: 'Blade Runner 2049', year: 2017, director: 'Denis Villeneuve',
-    poster: br2049, alt: 'K and Deckard against orange and blue cityscapes.',
+    poster: br2049, position: '50% 60%', alt: 'K and Deckard against orange and blue cityscapes.',
     description: 'K knows his childhood memories were implanted. One small wooden horse gives him reason to doubt that.',
   },
   {
@@ -177,11 +179,11 @@ export const consoles = [
   },
   {
     name: 'Sony PlayStation 5 (PS5)', image: ps5, alt: 'White PlayStation 5 with a DualSense controller.',
-    source: 'PlayStation_5_and_DualSense_with_transparent_background.png', author: 'Osh33m and Soberian', licence: 'by-sa',
+    source: 'PlayStation_5_and_DualSense_with_transparent_background.png', author: 'Osh33m and Soberian', licence: 'by-sa/4.0',
   },
   {
     name: 'Nintendo Switch 2', image: switch2, alt: 'Nintendo Switch 2 in its dock with the Joy-Con 2 grip.',
-    source: 'Nintendo_Switch_2-Spieleequipment_20250605.png', author: 'PantheraLeo1359531', licence: 'by',
+    source: 'Nintendo_Switch_2-Spieleequipment_20250605.png', author: 'PantheraLeo1359531', licence: 'by/4.0',
   },
 ];
 
@@ -198,11 +200,28 @@ export const artists = [
   {
     name: 'Big L', playlist: '',
     description: 'A Harlem rapper known for his sharp wordplay and punchlines.',
-    image: bigL, alt: 'Big L in a backwards cap on a New York street.',
+    image: bigL, zoom: 1.6, alt: 'Black-and-white mural of Big L wearing glasses on a brick wall in Harlem.',
+    source: 'Studying_the_history_of_%22Big_L%22_the_legendary_rapper_from_Harlem.jpg',
+    author: 'Michael Dale Alston', licence: 'by-sa/4.0',
   },
   {
     name: 'Meshuggah', playlist: '',
     description: 'The drums keep a steady pulse while the guitar riffs seem to slip in and out of step.',
-    image: meshuggah, alt: 'The five members of Meshuggah silhouetted against separate panels of light.',
+    image: meshuggah, alt: 'Meshuggah guitarist Fredrik Thordendal silhouetted against red stage lights.',
+    source: 'Meshuggah_2016_Bandmember_Fredrik_Thordendal_2.jpg',
+    author: 'Edvard Hansson', licence: 'by-sa/4.0',
+  },
+  {
+    name: 'Satyricon', playlist: '',
+    description: 'A guitar riff repeats over a steady beat, building tension until the drums break into a sprint.',
+    image: satyricon, position: 'top',
+    alt: 'Satyr raises both hands above a trident microphone stand in blue stage fog in Madrid.',
+    source: 'Satyr.jpg', author: 'dr_zoidberg', licence: 'by-sa/2.0',
+  },
+  {
+    name: 'Frédéric Chopin', playlist: '',
+    description: 'In the nocturnes, the left hand keeps time while the melody lingers over a note, then catches up.',
+    image: chopin, alt: 'Eugène Delacroix’s portrait of Frédéric Chopin in a dark coat.',
+    source: 'Eugène_Delacroix_-_Frédéric_Chopin_-_WGA06194.jpg', author: 'Eugène Delacroix',
   },
 ];

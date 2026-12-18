@@ -38,10 +38,11 @@
 - **Cinema** — Keep the featured film and the gallery of approved films and TV series under one heading.
 - **Series and editions** — Group multiple instalments or versions of the same title into one entry. Identify the included parts or editions in its title.
 - **Gaming** — Pair each game with artwork from the selected edition and a short description.
-- **Carousels** — Use the same horizontal browsing controls for cinema, games and artists. Support touch, mouse and keyboard navigation without autoplay.
+- **Carousels** — Match card widths, artwork dimensions, spacing and scroll steps across cinema, gaming and music at every screen size. Support touch, mouse and keyboard navigation without autoplay.
 - **Consoles** — Show the consoles in personal order without guessing ownership dates.
 - **Music** — Organise music by artist with matching imagery and personal concert memories. Load Spotify players only on request for configured playlists.
 - **Media** — Keep content editable separately and optimise permitted imagery at build time on the static site.
+- **Credits** — Group all artwork and photo attributions, source links and licences in one Credits section, collapsed by default.
 
 ## Contact (`/contact/`)
 
