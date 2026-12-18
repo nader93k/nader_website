@@ -9,15 +9,16 @@
 ## Across all pages
 
 - **Devices** — Support mobile, desktop and tablet on every page. Resolve trade-offs in that order.
-- **Navigation** — Support keyboard navigation.
+- **Navigation** — Support keyboard navigation. Put Work before Research in the menu and on Home so prospective clients see practical experience first.
 - **Page introductions** — Lead professional pages with their strongest achievement, After Hours with personal interests and Contact with an invitation to get in touch.
 - **CV** — Link to `/cv.pdf` only in the main navigation, labelled “CV (PDF)”. Build the public PDF from the configured LaTeX source and omit phone numbers.
-- **Themes** — Offer light and dark modes.
+- **Themes** — Default to dark with blue accents and a faint Voronoi background throughout. Remember the visitor’s light or dark theme choice.
 - **Hosting** — Keep hosting free.
 
 ## Home (`/`)
 
-- **Introduction** — Introduce the person and their work in a few sentences. Link to Research and Work.
+- **Introduction** — Introduce the person and their work in a few sentences. Link to Work and Research.
+- **Illustration** — Echo the logo’s N and AI cutout in the impossible N. Blue beams climb the left stem and flow down the diagonal. On the right, streams fall straight down across light and dark faces. Omit arrows and moving glows. Respect reduced motion.
 
 ## Research (`/research/`)
 

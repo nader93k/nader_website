@@ -1,0 +1,83 @@
+---
+// Each beam follows one continuous path over the fold. The narrower
+// underside needs fewer beams to keep the lines distinct on small screens.
+const beams = Array.from({ length: 25 }, (_, i) => {
+  if (i < 16) {
+    const t = (16 - i) / 16;
+    return `M${95 - 44 * t} ${378 + 28 * t}V${104 - 28 * t}
+            L${95 + 13 * t} ${104 - 60 * t}L${330 + 51 * t} ${434 - 28 * t}`;
+  }
+  const t = (i - 16) / 8;
+  return `M${95 + 44 * t} ${378 + 28 * t}V${104 + 109 * t}L${330 - 48 * t} ${434 - 28 * t}`;
+});
+
+// Shorter streams on the left form the angled cut in the header mark.
+const streams = Array.from({ length: 33 }, (_, i) => {
+  const offset = i - 16;
+  const x = 425 + offset * 2.75;
+  const y = 104 - Math.abs(offset) * 1.75;
+  const end = 406 + Math.min(0, offset) * 4;
+  return `M${x} ${y}V${end}`;
+});
+const paths = [...streams, ...beams];
+---
+<svg class="impossible-n" viewBox="0 0 520 480" fill="none" role="img" aria-labelledby="n-title">
+  <title id="n-title">Blue beams climb the N and flow down its diagonal beside a waterfall forming the I in AI</title>
+  <defs>
+    <linearGradient id="n-face" x1="0" y1="0" x2=".45" y2="1">
+      <stop stop-color="currentColor" stop-opacity=".85" />
+      <stop offset=".68" stop-color="#426df9" stop-opacity=".62" />
+      <stop offset="1" stop-color="#2b56d8" stop-opacity=".28" />
+    </linearGradient>
+    <linearGradient id="n-fold" x2="1" y2="1">
+      <stop stop-color="#426df9" stop-opacity=".5" />
+      <stop offset=".18" stop-color="#426df9" stop-opacity=".34" />
+      <stop offset="1" stop-color="#2b56d8" stop-opacity=".22" />
+    </linearGradient>
+    <linearGradient id="n-side" x1="0" y1="0" x2=".2" y2="1">
+      <stop stop-color="#2854df" stop-opacity=".1" />
+      <stop offset="1" stop-color="#416ffc" stop-opacity=".35" />
+    </linearGradient>
+  </defs>
+
+  <g stroke="currentColor" stroke-linejoin="round">
+    <path fill="url(#n-fold)" d="M51 76L108 44L381 406L330 434L95 104Z" />
+    <path fill="url(#n-side)" d="M95 104L330 434L282 406L139 213V406L95 378Z" />
+    <path fill="url(#n-side)" d="M51 76L95 104V378L51 406Z" />
+    <path fill="url(#n-side)" d="M95 378L139 406L95 434L51 406Z" />
+    <path fill="url(#n-face)" d="M381 76L425 48L469 76L425 104Z" />
+    <path fill="url(#n-face)" d="M381 76L425 104V406L381 342Z" />
+    <path fill="url(#n-side)" d="M425 104L469 76V406H425Z" />
+    <path d={paths.join(' ')} opacity=".35" stroke-width=".85" />
+    <g class="waterfall" stroke-linecap="round">
+      {paths.map((d, i) => (
+        <path d={d} stroke-width={i % 3 ? 1.2 : 1.8}
+          style={`--phase: ${i * 91 % 240}px; --speed: ${5 + i % 4}s`} />
+      ))}
+    </g>
+  </g>
+</svg>
+
+<style>
+  .impossible-n {
+    width: 100%;
+    display: block;
+    color: var(--accent);
+    background: radial-gradient(ellipse closest-side, #4076ff10, transparent);
+  }
+  .waterfall path {
+    stroke-dasharray: 75 10 2 30 22 62 4 35;
+    stroke-dashoffset: var(--phase);
+    opacity: .86;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .waterfall path { animation: fall var(--speed) linear infinite; }
+    @keyframes fall { to { stroke-dashoffset: calc(var(--phase) - 240px); } }
+  }
+  @media (max-width: 760px), (max-width: 1024px) and (orientation: portrait) {
+    .impossible-n { max-width: 440px; }
+  }
+  @media (min-width: 921px) and (max-height: 850px) {
+    .impossible-n { max-height: max(380px, 100svh - 228px); }
+  }
+</style>
