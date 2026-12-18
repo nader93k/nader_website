@@ -4,6 +4,7 @@
 
 - **Devices** — Support mobile, desktop and tablet on every page. Resolve trade-offs in that order.
 - **Navigation** — Support keyboard navigation.
+- **CV** — Link to the current public CV at `/cv.pdf` from the main navigation. Build it from the configured LaTeX source and omit phone numbers.
 - **Themes** — Offer light and dark modes.
 - **Hosting** — Keep hosting free.
 
@@ -26,3 +27,4 @@
 ## Contact (`/contact/`)
 
 - **Contact options** — Show only email and professional profile links.
+- **CV download** — Offer a direct download of the same PDF.

@@ -34,6 +34,7 @@ const home = title === 'Home';
           <a href={page === 'Home' ? base : base + page.toLowerCase() + '/'}
              aria-current={title === page ? 'page' : undefined}>{page}</a>
         ))}
+        <a href={base + 'cv.pdf'} type="application/pdf" aria-label="CV (PDF)">CV</a>
       </nav>
       <button id="theme" hidden aria-label="Dark mode" title="Toggle dark mode">
         <Icon name="moon" /><Icon name="sun" />
