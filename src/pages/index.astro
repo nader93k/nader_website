@@ -10,6 +10,7 @@ const base = import.meta.env.BASE_URL;
   <div class="intro">
     <div class="role">{frontmatter.role}</div>
     <h1>{frontmatter.name}<span>.</span></h1>
+    <p class="lead">{frontmatter.lead}</p>
     <Content />
     <div class="actions">
       <a href={base + 'research/'}>Research <Icon name="arrow" /></a>

@@ -1,0 +1,238 @@
+---
+import { Image } from 'astro:assets';
+import Carousel from '../components/Carousel.astro';
+import Layout from '../components/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { intro, feature, films, gamingIntro, games, consoles, artists, spotifyProfile } from '../content/after-hours';
+import tmdb from '../assets/after-hours/tmdb.svg';
+
+const gallery = films.filter(film => film.approved);
+
+function spotifyEmbed(url: string) {
+  const match = url.trim().match(/^https:\/\/open\.spotify\.com\/(?:intl-[a-z-]+\/)?playlist\/([a-zA-Z0-9]{22})\/?(?:[?#].*)?$/);
+  return match && 'https://open.spotify.com/embed/playlist/' + match[1];
+}
+---
+<Layout title="After Hours" description={intro} wide>
+  <Carousel id="films" count={gallery.length} title="Cinema" item="film or series">
+    <article slot="feature" class="feature">
+      <Image class="backdrop" src={feature.backdrop} alt="" width={960} loading="eager" />
+      <Image class="poster" src={feature.poster} alt={feature.alt} width={450} loading="eager" />
+      <div>
+        <h3>{feature.title}</h3>
+        <div class="byline">{feature.year} · Directed by {feature.director}</div>
+        <p>{feature.description}</p>
+        <a href={'https://www.imdb.com/title/' + feature.imdb + '/'}>View on IMDb <Icon name="external" /></a>
+      </div>
+    </article>
+    {gallery.map(film => (
+      <li>
+        <Image class="poster" src={film.poster} alt={film.alt} width={500} height={750} />
+        <h3>{film.title}</h3>
+        <div class="byline">
+          {film.creator ? `Series · ${film.year} · Created by ${film.creator}` : `${film.year} · ${film.director}`}
+        </div>
+        <p>{film.description}</p>
+      </li>
+    ))}
+  </Carousel>
+
+  <Carousel id="games" count={games.length} title="Gaming" item="game" intro={gamingIntro}>
+    {games.map(game => (
+      <li>
+        <Image class="game" src={game.image} alt={game.alt} width={540} height={720} position={game.position ?? 'center'} />
+        <h3>{game.title}</h3>
+        <p>{game.description}</p>
+      </li>
+    ))}
+  </Carousel>
+
+  <section aria-labelledby="journey">
+    <h2 id="journey">My console journey</h2>
+    <ol>
+      {consoles.map(console => (
+        <li>
+          <Image src={console.image} alt={console.alt} width={440} />
+          <span>{console.name}</span>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <Carousel id="artists" count={artists.length} title="Music" item="artist">
+    <a slot="intro" class="listen" href={spotifyProfile}>My Spotify profile <Icon name="external" /></a>
+    {artists.map(artist => {
+      const { name, image, alt, description, photographer, playlist } = artist;
+      const embed = spotifyEmbed(playlist);
+      return (
+        <li>
+          <Image class="artist" src={image} alt={alt} width={640} quality={90} />
+          <h3>{name}</h3>
+          <p>{description}</p>
+          {photographer && <small>Photo by {photographer}</small>}
+          {embed && (
+            <div class="playlist">
+              <a href={playlist} data-embed={embed} data-name={name}>{name} playlist on Spotify</a>
+            </div>
+          )}
+        </li>
+      );
+    })}
+  </Carousel>
+
+  <div class="credits">
+    <div>
+      Game artwork from <a href="https://rawg.io/">RAWG</a>,{' '}
+      <a href="https://www.igdb.com/">IGDB</a> via Twitch,{' '}
+      <a href="https://www.playstation.com/en-au/games/the-last-of-us-part-ii-remastered/">PlayStation</a> and{' '}
+      <a href="https://www.nintendo.com/us/store/products/the-legend-of-zelda-ocarina-of-time-switch-2/">Nintendo</a>.
+      Film and TV artwork from <a href="https://www.themoviedb.org/"><Image src={tmdb} alt="TMDB" width={78} height={10} /></a>.
+      This product uses the TMDB API but is not endorsed or certified by TMDB.
+    </div>
+    <details>
+      <summary>Console photo credits</summary>
+      Photos from Wikimedia Commons, resized and converted to WebP.
+      {consoles.map(photo => (
+        <div>
+          <a href={'https://commons.wikimedia.org/wiki/File:' + photo.source}>{photo.name}</a> by {photo.author} ·
+          {photo.licence
+            ? <a href={'https://creativecommons.org/licenses/' + photo.licence + '/4.0/'}> CC {photo.licence.toUpperCase()} 4.0</a>
+            : ' Public domain'}
+        </div>
+      ))}
+    </details>
+  </div>
+</Layout>
+
+<script>
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-embed]')) {
+    const button = document.createElement('button');
+    button.textContent = 'Load Spotify playlist';
+    button.setAttribute('aria-label', 'Load Spotify playlist for ' + link.dataset.name);
+    button.onclick = () => {
+      const player = document.createElement('iframe');
+      player.title = link.dataset.name + ' on Spotify';
+      player.src = link.dataset.embed!;
+      player.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+      player.width = '100%';
+      player.height = '352';
+      player.style.border = '0';
+      button.replaceWith(player);
+      player.focus();
+    };
+    link.replaceWith(button);
+  }
+</script>
+
+<style>
+  section { --space: clamp(1rem, 2vw, 1.6rem); }
+  section:not(:first-of-type) { margin-top: clamp(3.2rem, 6vw, 5rem); }
+  h2, h3 { color: var(--ink); line-height: 1.16; margin: 0; text-wrap: pretty; }
+  h2 { font-size: clamp(1.85rem, 3vw, 2.45rem); letter-spacing: -.045em; font-weight: 620; }
+  h3 { margin-top: 1rem; font-size: 1.26rem; font-weight: 620; letter-spacing: -.025em; }
+  p { margin: .55rem 0 0; line-height: 1.55; text-wrap: pretty; }
+  img { display: block; width: 100%; height: auto; border-radius: 10px; }
+  .byline { margin-top: .45rem; font-size: .95rem; font-weight: 520; }
+  .poster { aspect-ratio: 2/3; object-fit: cover; }
+  .feature {
+    display: grid;
+    grid-template-columns: 21% 43%;
+    gap: 5%;
+    align-items: center;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #0b101b;
+    color: #e4e6ed;
+    padding: 4%;
+    margin-top: var(--space);
+  }
+  .feature .backdrop {
+    position: absolute;
+    z-index: -1;
+    right: -11%;
+    width: 62%;
+    height: 100%;
+    object-fit: cover;
+    mask-image: linear-gradient(90deg, transparent, #0003 33%, #000 54%);
+  }
+  .feature .poster { box-shadow: 0 12px 36px #0008; }
+  .feature h3 { color: white; margin: 0; font-size: clamp(1.8rem, 3.25vw, 2.75rem); letter-spacing: -.04em; }
+  .feature .byline { color: #bbc3d8; }
+  .feature p { margin-top: 1.1rem; }
+  .feature a { display: inline-flex; gap: .4rem; align-items: center; margin-top: 1.3rem; font-size: .95rem; font-weight: 600; color: white; }
+  .feature a:hover { text-decoration: underline; text-underline-offset: .25rem; }
+  .feature a:focus-visible { outline-color: white; }
+  li p { font-size: 1rem; }
+  .game { aspect-ratio: 3 / 4; object-fit: cover; background: radial-gradient(ellipse at top, #acbe99, #19332f); }
+  ol {
+    --photo-height: clamp(110px, 12vw, 155px);
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0;
+    text-align: center;
+  }
+  ol li { position: relative; }
+  ol img {
+    height: var(--photo-height);
+    width: 84%;
+    margin: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 12px light-dark(#13183212, #dae1ff35));
+  }
+  ol span { display: block; padding: 0 8%; line-height: 1.4; font-size: 1rem; font-weight: 580; color: var(--ink); text-wrap: balance; }
+  ol span::before {
+    content: '';
+    display: block;
+    width: 10px;
+    height: 10px;
+    margin: 24px auto 18px;
+    background: var(--accent);
+    box-shadow: 0 0 0 6px var(--paper);
+    border-radius: 50%;
+  }
+  ol li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: calc(var(--photo-height) + 28px);
+    left: 50%;
+    width: 100%;
+    height: 2px;
+    background: var(--rule);
+    z-index: -1;
+  }
+  .artist { aspect-ratio: 1; object-fit: cover; object-position: 50% 30%; }
+  .listen { display: inline-flex; gap: .5rem; align-items: center; font-size: .95rem; font-weight: 580; margin-top: .65rem; color: var(--accent); }
+  .listen:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .playlist { margin-top: 1rem; }
+  .playlist :global(button) { background: var(--accent); color: var(--paper); border: 0; padding: .75rem 1rem; border-radius: 9px; font: inherit; cursor: pointer; }
+  .credits { margin-top: 3rem; font-size: .85rem; }
+  .credits img { display: inline; width: 78px; border-radius: 0; }
+  .credits a { text-decoration: underline; text-underline-offset: 3px; }
+  summary { cursor: pointer; color: var(--ink); padding: .5rem 0; width: fit-content; }
+  @media (max-width: 920px) {
+    .feature { grid-template-columns: 25% 53%; }
+    .feature .backdrop { right: -19%; mask-image: linear-gradient(90deg, transparent 10%, #0004 38%, #000 57%); }
+  }
+  @media (max-width: 760px) {
+    .feature { display: block; padding: 6%; }
+    .feature .poster { width: 40%; max-width: 180px; margin-bottom: 1.5rem; }
+    .feature .backdrop {
+      width: 135%;
+      height: min(65vw, 350px);
+      top: 0;
+      right: -34%;
+      mask-image: linear-gradient(#000 42%, transparent 100%);
+    }
+    .feature p { font-size: 1rem; }
+    ol { grid-auto-flow: row; text-align: left; }
+    ol li { display: grid; grid-template-columns: 43% 1fr; align-items: center; padding-left: 16px; height: 120px; }
+    ol img { height: 100px; }
+    ol span::before { position: absolute; left: 0; top: calc(50% - 5px); margin: 0; }
+    ol li:not(:last-child)::after { width: 2px; height: 100%; left: 4px; top: 50%; }
+  }
+</style>

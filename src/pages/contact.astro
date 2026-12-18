@@ -3,13 +3,10 @@ import Layout from '../components/Layout.astro';
 import Icon from '../components/Icon.astro';
 import { contacts } from '../content/contacts';
 ---
-<Layout title="Contact" description="Get in touch by email, GitHub or LinkedIn.">
+<Layout title="Contact" description="Have a problem you think AI could help solve? Tell me what you’re trying to do.">
   <div class="contacts">
     {contacts.map(({ label, text, href }) => (
       <a href={href}><span>{label}</span>{text}<Icon name="external" /></a>
     ))}
-    <a href={import.meta.env.BASE_URL + 'cv.pdf'} download="Nader-Karimi-Bavandpour-CV.pdf">
-      <span>CV</span>Download PDF<Icon name="download" />
-    </a>
   </div>
 </Layout>
